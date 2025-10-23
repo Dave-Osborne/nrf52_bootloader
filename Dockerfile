@@ -31,13 +31,13 @@ RUN cd $HOME && \
 
 # Install NRF Command Line Tools
 RUN cd $HOME && \
-    curl -L https://www.nordicsemi.com/-/media/Software-and-other-downloads/Desktop-software/nRF-command-line-tools/sw/Versions-10-x-x/10-15-4/nrf-command-line-tools-10.15.4_Linux-amd64.tar.gz -o cli-tools.tar.gz && \
+    curl -L https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-command-line-tools/sw/versions-10-x-x/10-15-4/nrf-command-line-tools-10.15.4_linux-amd64.tar.gz -o cli-tools.tar.gz && \
     tar -xf cli-tools.tar.gz
 
 # Install NRF SDK
 RUN cd $HOME && \
         mkdir -p $HOME/nrf_sdk/15.3.0 && \
-        wget https://www.nordicsemi.com/-/media/Software-and-other-downloads/SDKs/nRF5/Binaries/nRF5SDK153059ac345.zip -O nRF5_SDK_15.3.0_59ac345.zip && \
+        curl -L https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/sdks/nrf5/binaries/nrf5sdk153059ac345.zip -o nRF5_SDK_15.3.0_59ac345.zip && \
         mv nRF5_SDK_15.3.0_59ac345.zip $HOME/nrf_sdk/15.3.0 && \
         cd $HOME/nrf_sdk/15.3.0 && \
         unzip nRF5_SDK_15.3.0_59ac345.zip > /dev/null 2>&1 && \
